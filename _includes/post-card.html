@@ -13,7 +13,7 @@
       {% endunless %}
       <img src="{{ cover | escape }}" alt=""
            width="800" height="600"
-           loading="lazy"
+           {% if include.priority %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
            decoding="async">
       {% include new-post-tag.html date=card.date %}
       {% include read-icon.html %}

@@ -100,6 +100,9 @@ try {
   for (const width of [390, 1440]) {
     await page.setViewport({ width, height: 850 });
     await page.goto(origin + "/");
+    const covers = await page.$$eval(".cover img", images => images.map(img => [img.loading, img.fetchPriority]));
+    assert.deepEqual(covers[0], ["eager", "high"]);
+    assert(covers.slice(1).every(([loading, priority]) => loading === "lazy" && priority !== "high"));
     const titles = await page.$$eval(".box-item .post-title", nodes => nodes.map(node => node.innerText.trim()));
     assert.deepEqual(titles, posts.slice(0, titles.length).map(post => post.title));
     assert(titles.length);

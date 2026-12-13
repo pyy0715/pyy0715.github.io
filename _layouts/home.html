@@ -4,7 +4,7 @@ layout: main
 <main class="home">
   <section id="grid" class="row flex-grid">
     {% for post in paginator.posts %}
-      {% include post-card.html post=post %}
+      {% include post-card.html post=post priority=forloop.first %}
     {% endfor %}
   </section>
   {% include pagination-home.html %}
