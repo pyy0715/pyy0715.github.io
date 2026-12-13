@@ -36,7 +36,6 @@ yarn-error.log*
 
 # Lock files
 Gemfile.lock
-package-lock.json
 yarn.lock
 
 # Temporary files

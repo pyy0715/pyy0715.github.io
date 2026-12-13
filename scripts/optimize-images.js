@@ -2,12 +2,11 @@
  * 블로그 이미지 자동 최적화 스크립트
  * 
  * 기능:
- * - PNG/JPG → WebP 변환 (60%+ 용량 절감)
+ * - PNG/JPG → WebP 변환
  * - 썸네일 자동 생성 (커버 이미지용)
  * - 이미 최적화된 이미지는 스킵
  * 
  * 사용법:
- *   npm install sharp glob
  *   node scripts/optimize-images.js          # 전체 최적화
  *   node scripts/optimize-images.js --dry    # 미리보기 (실행 안함)
  *   node scripts/optimize-images.js --force  # 기존 파일도 덮어쓰기
@@ -55,7 +54,7 @@ function getImageFiles(dir) {
     process.exit(1);
   }
   
-  return fs.readdirSync(dir)
+  return fs.readdirSync(dir, { recursive: true })
     .filter(file => CONFIG.extensions.includes(path.extname(file).toLowerCase()))
     .map(file => path.join(dir, file));
 }

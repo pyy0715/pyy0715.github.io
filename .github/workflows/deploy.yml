@@ -37,20 +37,12 @@ jobs:
         run: |
           npm ci
           
-      - name: Build with Gulp
-        run: |
-          npx gulp build
-        env:
-          JEKYLL_ENV: production
-          
       - name: Setup Pages
         uses: actions/configure-pages@v4
         
       - name: Build with Jekyll
-        run: bundle exec jekyll build
-        env:
-          JEKYLL_ENV: production
-          
+        run: npm run build
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 

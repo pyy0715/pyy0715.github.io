@@ -1,60 +1,36 @@
-# Site Settings
 name: PYY0715's Tech Blog
 title: PYY0715 | Tech Blog
-# description: Jekflix is a template for Jekyll inspired by Netflix and made by
-#   Thiago Rossener.
-tags:
-  - blog
-  - template
-  - jekyll
-  - theme
-  - netlify
-show_hero: false
+author: pyy0715
+description: 머신러닝, MLOps, Kubernetes와 소프트웨어 개발을 공부하며 기록하는 기술 블로그입니다.
+url: "https://pyy0715.github.io"
+baseurl: ""
+language: ko
+timezone: Asia/Seoul
 paginate: 12
+paginate_path: "/page/:num/"
+permalink: /:title/
+
 menu:
   - title: Home
     url: /
+  - title: Search the Post!
+    url: /tags/
   - title: About
-    url: /about
+    url: /about/
   - title: Contact
-    url: /contact
+    url: /contact/
   - title: Feed
     url: /feed.xml
-email: pushpyy@gmail.com
-disqus_username: pyy0715
 
-# Social Media Settings
-# Remove the item if you don't need it
+email: pushpyy@gmail.com
+sent_message_url: "/contact/message-sent/"
+disqus_username: pyy0715
 github_username: pyy0715
 facebook_username: p01034089947
-linkedin_username: young-yeon-park-67086a14b?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B2MdQ%2BaKdSmSWUIvFAnhEjw%3D%3D
-
-# Posts Settings
-show_time_bar: true
-show_modal_on_exit: false
-show_modal_on_finish_post: true
-two_columns_layout: false
-
-# Advanced Settings
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://pyy0715.github.io" # the base hostname & protocol for your site
+linkedin_username: young-yeon-park-67086a14b
 google_analytics: "G-E021DYP29F"
-language: "en"
-categories_folder: category
-sent_message_url: "/contact/message-sent/"
+show_time_bar: true
 
-# Build settings
-markdown: kramdown
-highlighter: rouge
-permalink: /:title/
-collections:
-  authors:
-    output: true
-paginate_path: "/page/:num/"
-show_get_theme_btn: true
-use_logo: false
-
-# Kramdown 설정
 kramdown:
   input: GFM
   syntax_highlighter: rouge
@@ -62,31 +38,20 @@ kramdown:
     block:
       line_numbers: false
 
-# SASS
 sass:
   style: compressed
 
-# Plugins
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-seo-tag
-  - jekyll-feed
 
-# Exclude my node related stuff
 exclude:
-  [
-    "package.json",
-    "package-lock.json",
-    "src",
-    "node_modules",
-    "initpost.sh",
-    "Gemfile",
-    "Gemfile.lock",
-    "gulpfile.js",
-    "README.md",
-    "assets/css/preview.scss",
-  ]
-
-# Theme
-version: v3.1.0
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - package.json
+  - package-lock.json
+  - node_modules
+  - vendor
+  - scripts
+  - mise.toml
