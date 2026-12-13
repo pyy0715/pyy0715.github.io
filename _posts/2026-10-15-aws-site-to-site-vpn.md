@@ -235,7 +235,7 @@ FortiGate에서 VPC로 가는 경로를 Tunnel 2로 전환했다면 `10.0.1.10`�
 이를 위해 각 터널에 Tunnel Endpoint Lifecycle Control을 활성화합니다. 적용 가능한 업데이트가 생기면 AWS Health에서 `AWS_VPN_TUNNEL_UPDATE_AVAILABLE` 이벤트를 발송합니다.
 
 ![두 터널 모두 Up 상태이고 Pending maintenance가 Available인 VPN Connection](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2025/11/07/Figure4-1.png)
-*터널별 Pending maintenance 및 자동 적용 시점 \| [AWS Networking & Content Delivery Blog](https://aws.amazon.com/ko/blogs/networking-and-content-delivery/scaling-aws-vpn-maintenance-with-tunnel-endpoint-lifecycle-automation/)*
+*[Scaling AWS VPN maintenance with tunnel endpoint lifecycle automation](https://aws.amazon.com/ko/blogs/networking-and-content-delivery/scaling-aws-vpn-maintenance-with-tunnel-endpoint-lifecycle-automation/)*
 
 위 화면에서 두 터널 모두 `Up` 상태이고 `Pending maintenance` 항목은 `Available`입니다. `Maintenance auto applied after`는 `In 8 days`로, 자동 적용 시점까지 8일이 남아 있습니다.
 
@@ -263,7 +263,7 @@ aws ec2 get-vpn-tunnel-replacement-status \
 가맹점이나 파트너사마다 작업할 수 있는 시간대가 다르다면 앞서 알림에서 확인한 VPN Connection ID와 Outside IP를 기준으로 대상 터널을 구분하고 작업 일정을 잡을 수 있습니다.
 
 ![AWS Health 이벤트 수신 후 Systems Manager Maintenance Window에서 터널 엔드포인트를 교체하는 과정](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2025/11/07/Figure8-1.png)
-*터널 엔드포인트 교체 작업 자동화 \| [AWS Networking & Content Delivery Blog](https://aws.amazon.com/ko/blogs/networking-and-content-delivery/scaling-aws-vpn-maintenance-with-tunnel-endpoint-lifecycle-automation/)*
+*[Scaling AWS VPN maintenance with tunnel endpoint lifecycle automation](https://aws.amazon.com/ko/blogs/networking-and-content-delivery/scaling-aws-vpn-maintenance-with-tunnel-endpoint-lifecycle-automation/)*
 
 위 AWS 블로그에서는 EventBridge를 통해 AWS Health의 `AWS_VPN_TUNNEL_UPDATE_AVAILABLE` 이벤트를 수신하고 SNS로 담당자에게 알림을 전달합니다. 담당자는 협의한 시간대에 맞춰 AWS Systems Manager의 Maintenance Window에 Automation 작업을 등록합니다. 해당 시간이 되면 Automation에서 Lambda 함수를 호출하여 대상 터널의 엔드포인트를 교체합니다.
 
