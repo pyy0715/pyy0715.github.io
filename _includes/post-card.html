@@ -26,7 +26,7 @@
       </a>
       <div class="tags">
         {% for tag in card.tags %}
-          {% if tag != "" %}
+          {% if site.tags[tag].size > 1 and tag != card.category %}
             <a href="{{ site.baseurl }}/tags/#{{ tag | slugify }}">#{{ tag | escape }}</a>
           {% endif %}
         {% endfor %}
