@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.language }}" class="no-js">
+<html lang="{{ site.language }}">
     {% include head.html %}
     <body class="has-push-menu">
         {% include minutes-to-read.html %} {% include svg-icons.html %} {%
@@ -8,11 +8,7 @@
         <!-- Skip to main content link for accessibility -->
         <a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
 
-        <main
-            id="main-content"
-            class="post {% if site.two_columns_layout %}two-columns{% else %}one-column{% endif %}"
-            role="main"
-        >
+        <main id="main-content" class="post">
             <article id="post-article" role="article" class="post-content" aria-labelledby="post-title">
                 <p class="post-info">
                     {% if page.date %}
@@ -31,12 +27,9 @@
                     </svg>
                     <span>{{ minutesText }}</span>
                 </p>
-                <h1 id="post-title" class="post-title">{{ page.title }}</h1>
-                <p class="post-subtitle">{{ page.subtitle }}</p>
+                <h1 id="post-title" class="post-title">{{ page.title | escape }}</h1>
+                {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
 
-                {% include pagination-post.html progressBar=true %}
-
-                <!-- Table of Contents - Mobile & Desktop -->
                 {% capture toc_html %}{% include toc.html html=content sanitize=true %}{% endcapture %}
                 {% if toc_html contains '<ul>' %}
 
@@ -73,65 +66,18 @@
                 </aside>
                 {% endif %}
 
-                {{ content }} {% include pagination-post.html %}
+                {{ content }}
             </article>
-
-            {% if site.two_columns_layout %}
-            <aside class="see-also">
-                <h2>
-                    {{ site.translations.text.see_also | default: "See also" }}
-                </h2>
-                <ul>
-                    {% assign next_posts = site.posts |
-                    where_exp:"post","post.is_generated != true" |
-                    where_exp:"post","post.path != page.path" %} {% assign
-                    shuffled_array = next_posts | shuffle %} {% for post in
-                    shuffled_array limit:2 %}
-                    <li>
-                        <a href="{{ post.url | prepend: site.baseurl }}">
-                            <img src="/assets/img/off.jpg" alt="{{ post.title }}" />
-                            <h3>{{ post.title }}</h3>
-                        </a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </aside>
-            {% endif %}
         </main>
-
-        <!-- Add time bar only for pages without pagination -->
-        {% if paginator.activated == nil and site.show_time_bar == true %} {%
-        include time-bar.html %} {% include recommendation.html %} {% endif %}
-
-        <!-- Show modal if the post is the last one -->
-        {% if paginator.is_last and site.show_modal_on_finish_post %} {% include
-        modal.html title="You made it!" subtitle="Why don't you try another?" %}
+        {% if site.show_time_bar %}
+          {% include time-bar.html %}
+          {% if page.next or page.previous %}{% include recommendation.html %}{% endif %}
         {% endif %}
-
-        <!-- Show modal before user leaves the page -->
-        {% if site.show_modal_on_exit %} {% include modal.html title="Don't go
-        yet!" subtitle="You may also like..." closed=true showOnExit=true %} {%
-        endif %} {% include subscription.html %} {% include share.html %} {%
-        include author.html %} {% include comments.html %} {% include
-        footer.html %} {% assign author = site.authors | where: "name",
-        post.author | first %} {% assign author_urls = '' %} {% if
-        author.github_username %} {% assign author_urls = author_urls | append:
-        '"https://github.com/' | append: author.github_username | append: '",'
-        %} {% endif %} {% if author.facebook_username %} {% assign author_urls =
-        author_urls | append: '"https://www.facebook.com/' | append:
-        author.facebook_username | append: '",' %} {% endif %} {% if
-        author.twitter_username %} {% assign author_urls = author_urls | append:
-        '"https://twitter.com/' | append: author.twitter_username | append: '",'
-        %} {% endif %} {% if author.medium_username %} {% assign author_urls =
-        author_urls | append: '"https://medium.com/@' | append:
-        author.medium_username | append: '",' %} {% endif %} {% if
-        author.instagram_username %} {% assign author_urls = author_urls |
-        append: '"https://www.instagram.com/' | append:
-        author.instagram_username | append: '",' %} {% endif %} {% if
-        author.linkedin_username %} {% assign author_urls = author_urls |
-        append: '"https://www.linkedin.com/in/' | append:
-        author.linkedin_username | append: '",' %} {% endif %} {% if page.math
-        %}
+        {% include share.html %}
+        {% include comments.html %}
+        {% include footer.html %}
+        <script defer src="{{ '/assets/js/post.js' | relative_url }}"></script>
+        {% if page.math %}
         <!-- MathJax optimization with preconnect -->
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
         <script>
@@ -157,12 +103,12 @@
         {% endif %}
         <script type="application/ld+json">
             {
-                "@context": "http://schema.org",
+                "@context": "https://schema.org",
                 "@type": "BlogPosting",
                 "name": {{ page.title | jsonify }},
-                "headline": {{ page.subtitle | jsonify }},
-                "description": {{ page.description | jsonify }},
-                "image": {{ page.image | jsonify }},
+                "headline": {{ page.subtitle | default: page.title | jsonify }},
+                "description": {{ description | jsonify }},
+                "image": {{ image | jsonify }},
                 "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
                 "wordcount": "{{ content | number_of_words }}",
                 "inLanguage": "{{ site.language }}",
@@ -171,17 +117,8 @@
                 "dateModified": "{{ page.date | date: '%Y-%m-%d' }}",
                 "author": {
                     "@type": "Person",
-                    "name": {{ author.display_name | jsonify }},
-                    {% if author.photo %}
-                    "image": {{ author.photo | jsonify }},
-                    {% else %}
-                    "image": {{ "/assets/img/user.jpg" | prepend: site.baseurl | prepend: site.url | jsonify }},
-                    {% endif %}
-                    "jobTitle": {{ author.position | jsonify }},
-                    "url": "{{ author.url | prepend: site.baseurl | prepend: site.url }}",
-                    "sameAs": [
-                        {{ author_urls | split: "," | join: "," }}
-                    ]
+                    "name": {{ page.author | default: site.author | jsonify }},
+                    "url": {{ "/about/" | absolute_url | jsonify }}
                 },
                 "publisher": {
                     "@type": "Organization",
@@ -194,171 +131,11 @@
                         "height": "315"
                     }
                 },
-                "mainEntityOfPage": "True",
-                "genre": "{{ page.category }}",
-                "articleSection": "{{ page.category }}",
-                "keywords": [{{ page.tags | join: '","' | append: '"' | prepend: '"' }}]
+                "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+                "articleSection": {{ page.category | jsonify }},
+                "keywords": {{ page.tags | jsonify }}
             }
         </script>
 
-        <!-- Code Block Copy Button Script -->
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                // Add copy button to all code blocks
-                const codeBlocks = document.querySelectorAll('pre');
-
-                codeBlocks.forEach((codeBlock) => {
-                    // Create copy button
-                    const button = document.createElement('button');
-                    button.className = 'copy-button';
-                    button.textContent = 'Copy';
-                    button.setAttribute('aria-label', 'Copy code to clipboard');
-
-                    // Add click event
-                    button.addEventListener('click', async () => {
-                        const code = codeBlock.querySelector('code');
-                        const text = code ? code.textContent : codeBlock.textContent;
-
-                        try {
-                            await navigator.clipboard.writeText(text);
-                            button.textContent = 'Copied!';
-                            button.classList.add('copied');
-
-                            setTimeout(() => {
-                                button.textContent = 'Copy';
-                                button.classList.remove('copied');
-                            }, 2000);
-                        } catch (err) {
-                            console.error('Failed to copy:', err);
-                            button.textContent = 'Failed';
-
-                            setTimeout(() => {
-                                button.textContent = 'Copy';
-                            }, 2000);
-                        }
-                    });
-
-                    codeBlock.appendChild(button);
-                });
-            });
-        </script>
-
-        <!-- TOC Enhanced Script with Progress Indicator & Smooth Scroll -->
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const tocSidebarLinks = document.querySelectorAll(".toc-sidebar-nav a");
-                const tocMobileLinks = document.querySelectorAll(".toc-mobile-nav a");
-                const allTocLinks = [...tocSidebarLinks, ...tocMobileLinks];
-
-                if (allTocLinks.length === 0) return;
-
-                // Get all headings with IDs
-                const headings = document.querySelectorAll(
-                    "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]",
-                );
-                if (headings.length === 0) return;
-
-                // Track read sections for progress indicator
-                const readSections = new Set();
-
-                // Highlight active section and track progress
-                function highlightActiveSection() {
-                    let current = "";
-                    const scrollPosition = window.scrollY + 100;
-
-                    // Clear and rebuild read sections based on current scroll position
-                    readSections.clear();
-
-                    headings.forEach((heading) => {
-                        const sectionTop = heading.offsetTop;
-                        const sectionId = heading.getAttribute("id");
-
-                        // Mark sections as read when scrolled past
-                        if (scrollPosition >= sectionTop) {
-                            current = sectionId;
-                            readSections.add(sectionId);
-                        }
-                    });
-
-                    allTocLinks.forEach((link) => {
-                        const href = link.getAttribute("href");
-                        const sectionId = href ? href.substring(1) : "";
-
-                        // Remove all state classes
-                        link.classList.remove("active", "read");
-
-                        // Add appropriate class
-                        if (href === "#" + current) {
-                            link.classList.add("active");
-                        } else if (readSections.has(sectionId)) {
-                            link.classList.add("read");
-                        }
-                    });
-                }
-
-                // Smooth scroll to section with offset
-                function smoothScrollToSection(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute("href").substring(1);
-                    const targetElement = document.getElementById(targetId);
-
-                    if (targetElement) {
-                        const headerOffset = 80;
-                        const elementPosition = targetElement.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                        window.scrollTo({
-                            top: offsetPosition,
-                            behavior: "smooth",
-                        });
-
-                        // Update URL without page jump
-                        history.pushState(null, null, "#" + targetId);
-
-                        // Close mobile TOC after navigation
-                        const mobileDetails = document.querySelector(".toc-mobile details");
-                        if (mobileDetails && window.innerWidth < 1024) {
-                            mobileDetails.removeAttribute("open");
-                        }
-                    }
-                }
-
-                // Attach click handlers
-                allTocLinks.forEach((link) => {
-                    link.addEventListener("click", smoothScrollToSection);
-                });
-
-                // Throttled scroll event for performance
-                let ticking = false;
-                window.addEventListener("scroll", function () {
-                    if (!ticking) {
-                        window.requestAnimationFrame(function () {
-                            highlightActiveSection();
-                            ticking = false;
-                        });
-                        ticking = true;
-                    }
-                });
-
-                // Initial highlight
-                highlightActiveSection();
-
-                // Handle initial hash in URL
-                if (window.location.hash) {
-                    const target = document.querySelector(window.location.hash);
-                    if (target) {
-                        setTimeout(() => {
-                            const headerOffset = 80;
-                            const elementPosition = target.getBoundingClientRect().top;
-                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                            window.scrollTo({
-                                top: offsetPosition,
-                                behavior: "smooth",
-                            });
-                        }, 100);
-                    }
-                }
-            });
-        </script>
     </body>
 </html>

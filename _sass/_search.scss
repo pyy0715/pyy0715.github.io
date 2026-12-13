@@ -11,23 +11,13 @@
   width: 100%;
   padding-right: 5%;
   padding-left: 5%;
-  transform: translateY(-200px);
   z-index: 19;
-
-  &.active {
-    transform: translateY(0);
-  }
 }
 
 .search-form {
   position: relative;
   top: 0;
   width: 100%;
-  transform: translateX(-200px);
-  transition: all 200ms 100ms cubic-bezier(0, 0.6, 0.4, 1);
-  opacity: 0;
-  z-index: 19;
-
   .search-field {
     width: 100%;
     height: functions.rem(40px);
@@ -46,29 +36,16 @@
     outline: 0;
   }
 
-  &.active {
-    top: 0;
-    transform: translateX(0);
-    opacity: 1;
-  }
-
   .search-list {
     position: absolute;
     width: 100%;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    color: white;
     @include mixins.mainFont(300);
-    display: none;
     padding: 0 functions.rem(20px);
     margin: functions.rem(20px) 0;
     list-style-type: none;
-
-    @include media.media("<sm") {
-      height: 380px;
-      overflow: scroll;
-    }
-
-    .active & {
-      display: block;
-    }
 
     .entry-date {
       float: right;
@@ -117,6 +94,7 @@
     display: block;
     width: functions.rem(26px);
     height: functions.rem(26px);
+    border: 0;
     padding: functions.rem(5px);
     fill: variables.$accentDark;
     background-color: variables.$themeColor;

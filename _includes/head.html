@@ -3,46 +3,40 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    {% assign title = '' %} {% if page.layout == 'author' %} {% assign title =
-    page.display_name %} {% elsif page.title %} {% assign title = page.title |
-    append: " | " | append: site.name %} {% else %} {% assign title = site.title
-    %} {% endif %} {% assign image = '' %} {% if page.image %} {% assign image =
-    page.image %} {% else %} {% assign image = "/assets/img/blog-image.png" |
-    prepend: site.baseurl | prepend: site.url %} {% endif %} {% assign
-    description = '' %} {% if page.description %} {% assign description =
-    page.description | strip_html | strip_newlines | truncate: 160 %} {% else %}
-    {% assign description = site.description %} {% endif %} {% assign url = ''
-    %} {% if paginator.page_trail %} {% assign url = paginator.first_page_path |
-    replace:'index.html','' | prepend: site.baseurl | prepend: site.url %} {%
-    else %} {% assign url = page.url | replace:'index.html','' | prepend:
-    site.baseurl | prepend: site.url %} {% endif %}
+    {% assign title = site.title %}
+    {% if page.title %}{% assign title = page.title | append: " | " | append: site.name %}{% endif %}
+    {% assign image = page.image | default: "/assets/img/blog-image.png" | absolute_url %}
+    {% assign summary = page.excerpt | strip_html | strip_newlines | strip %}
+    {% if summary.size < 30 %}{% assign summary = page.title | default: site.description %}{% endif %}
+    {% assign description = page.description | default: summary | truncate: 160 %}
+    {% assign url = page.url | absolute_url %}
 
-    <title>{{ title }}</title>
-    <meta name="description" content="{{ description }}" />
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}" />
     {% if page.tags %}
-    <meta name="keywords" content="{{ page.tags | join: ', ' }}" />
+    <meta name="keywords" content="{{ page.tags | join: ', ' | escape }}" />
     {% endif %}
 
     <!-- Social: Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{ title }}" />
-    <meta name="twitter:description" content="{{ description }}" />
-    <meta property="twitter:image:src" content="{{ image }}" />
+    <meta name="twitter:title" content="{{ title | escape }}" />
+    <meta name="twitter:description" content="{{ description | escape }}" />
+    <meta property="twitter:image:src" content="{{ image | escape }}" />
     {% if site.twitter_username %}
     <meta name="twitter:site" content="@{{ site.twitter_username }}" />
     {% endif %}
 
     <!-- Social: Facebook / Open Graph -->
-    <meta property="og:url" content="{{ url }}" />
-    <meta property="og:title" content="{{ title }}" />
-    <meta property="og:image" content="{{ image }}" />
-    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:url" content="{{ url | escape }}" />
+    <meta property="og:title" content="{{ title | escape }}" />
+    <meta property="og:image" content="{{ image | escape }}" />
+    <meta property="og:description" content="{{ description | escape }}" />
     <meta property="og:site_name" content="{{ site.title }}" />
 
     <!-- Favicon -->
     <link
         rel="apple-touch-icon"
-        sizes="180x180"
+        sizes="152x152"
         href="/assets/img/icons/apple-touch-icon.png"
     />
     <link
@@ -59,7 +53,6 @@
     />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Android Lolipop Theme Color -->
     <meta name="theme-color" content="#141414" />
 
     <!-- Preconnect for performance optimization -->
@@ -72,103 +65,8 @@
         rel="stylesheet"
     />
 
-    <!-- Critical CSS (Above the fold) -->
-    <style>
-        /* CSS Variables */
-        :root {
-            --theme-color: #ff0a16;
-            --theme-color-rgb: 255, 10, 22;
-            --primary-dark: #141414;
-            --text-primary: #333;
-            --spacing-md: 1rem;
-            --spacing-lg: 1.5rem;
-            --transition-fast: 150ms ease;
-            --radius-md: 8px;
-        }
-
-        /* Base Styles */
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family:
-                "Titillium Web",
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: #fff;
-        }
-
-        /* Header */
-        .header {
-            background: var(--primary-dark);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 999;
-        }
-
-        /* Skip Link */
-        .skip-link {
-            position: absolute;
-            top: -40px;
-            left: 0;
-            background: var(--theme-color);
-            color: white;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            z-index: 1000;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
-        /* Main Content */
-        main {
-            padding-top: 80px;
-        }
-
-        /* Typography */
-        h1,
-        h2,
-        h3 {
-            font-weight: 700;
-            line-height: 1.3;
-            margin-top: 0;
-        }
-
-        a {
-            color: var(--theme-color);
-            text-decoration: none;
-        }
-    </style>
-
-    <!-- Non-critical CSS (Async load) -->
-    <link
-        rel="preload"
-        href="{{ '/assets/css/styles.css' | prepend: site.baseurl }}"
-        as="style"
-        onload="
-            this.onload = null;
-            this.rel = 'stylesheet';
-        "
-    />
-    <noscript>
-        <link
-            rel="stylesheet"
-            href="{{ '/assets/css/styles.css' | prepend: site.baseurl }}"
-        />
-    </noscript>
-
-    <link rel="canonical" href="{{ url }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}" />
+    <link rel="canonical" href="{{ url | escape }}" />
     <link
         rel="alternate"
         type="application/rss+xml"
@@ -176,11 +74,4 @@
         href="{{ '/feed.xml' | prepend: site.baseurl | prepend: site.url }}"
     />
 
-    <!-- Include extra styles -->
-    {% include extra-css.html %}
-
-    <!-- JavaScript enabled/disabled -->
-    <script>
-        document.querySelector("html").classList.remove("no-js");
-    </script>
 </head>

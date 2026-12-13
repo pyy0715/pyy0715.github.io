@@ -11,6 +11,7 @@ body {
   background-color: variables.$primaryDark;
   padding: functions.rem(10px) functions.rem(15px);
   position: fixed;
+  top: 0;
   left: 0;
   width: 100%;
   z-index: 10;
@@ -30,34 +31,20 @@ body {
       display: block;
       color: variables.$accentDark;
       text-decoration: none;
-      font-size: functions.rem(32px);
+      font-size: clamp(16px, 5.6vw, 32px);
       position: relative;
       outline: 0;
     }
-
-    svg {
-      width: functions.rem(120px);
-      height: functions.rem(30px);
-      transition: all .4s;
-  
-      @include media.media(">=sm") {
-        width: functions.rem(205px);
-      }
-    }
   }
 
-  .version {
-    color: variables.$accentDark;
-    font-size: functions.rem(10px);
-    font-weight: normal;
-    line-height: 1;
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: block;
-    transform: translateX(110%);
-    opacity: 0.3;
+  button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
   }
+
+  #menu { float: left; }
 
   .icon-menu {
     float: left;
@@ -90,7 +77,7 @@ body {
     margin: functions.rem(5px);
   }
 
-  .get-theme {
+  .topics-link {
     display: none;
     font-size: functions.rem(13px);
     font-weight: bold;
@@ -126,8 +113,7 @@ body.light:not(.main-page) {
       fill: variables.$primaryDark;
     }
 
-    .logo a,
-    .version {
+    .logo a {
       color: variables.$primaryDark;
     }
   }
@@ -139,6 +125,7 @@ body.light:not(.main-page) {
   height: 100%;
   top: 0;
   right: 0;
+  top: 0;
   left: 0;
   bottom: 0;
   pointer-events: none;

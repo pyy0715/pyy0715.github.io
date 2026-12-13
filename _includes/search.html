@@ -1,7 +1,7 @@
-<div class="search-wrapper">
-    <div class="search-form">
-        <input type="text" class="search-field" placeholder="{{ site.translations.text.search | default: 'Search' }}">
-        <svg class="icon-remove-sign"><use xlink:href="#icon-close"></use></svg>
-        <ul class="search-results search-list"></ul>
-    </div>
+<div id="search-panel" class="search-wrapper" hidden>
+  <div class="search-form" role="search">
+    <input type="search" class="search-field" placeholder="제목, 태그, 카테고리 검색" aria-label="글 검색" data-index="{{ '/search.json' | relative_url }}">
+    <button type="button" aria-label="검색 닫기" class="icon-remove-sign"><svg width="16" height="16"><use xlink:href="#icon-close"></use></svg></button>
+    <ul class="search-results search-list" aria-live="polite"></ul>
+  </div>
 </div>

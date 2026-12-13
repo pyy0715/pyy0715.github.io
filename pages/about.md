@@ -1,11 +1,11 @@
 ---
 layout: page
 title: About
-description: Some description.
+description: PYY0715의 관심사와 소개
 permalink: /about/
 ---
 
-<img class="img-rounded" src="/assets/img/uploads/profile.png" alt="Thiago Rossener" width="200">
+<img class="img-rounded" src="/assets/img/uploads/profile.png" alt="pyy0715" width="200">
 
 # About
 

@@ -10,8 +10,7 @@
 }
 
 body.has-push-menu,
-body.has-push-menu aside,
-body.has-push-menu .progress-bar {
+body.has-push-menu aside {
   transition: all 0.3s ease;
 }
 
@@ -22,10 +21,6 @@ body.has-push-menu {
 
   &.push-menu-to-right {
     left: functions.rem(240px);
-
-    .progress-bar {
-      left: functions.rem(240px);
-    }
 
     .bar-header {
       left: functions.rem(240px);

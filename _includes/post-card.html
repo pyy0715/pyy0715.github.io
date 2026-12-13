@@ -1,0 +1,36 @@
+{% assign card = include.post %}
+<article class="box-item">
+  {% if page.layout == 'home' and card.category %}
+    <span class="category">
+      <a href="{{ site.baseurl }}/category/{{ card.category | slugify }}/">{{ card.category | escape }}</a>
+    </span>
+  {% endif %}
+  <div class="box-body">
+    <a class="cover" aria-label="{{ card.title | escape }}" href="{{ card.url | relative_url }}">
+      {% assign cover = card.optimized_image | default: card.image %}
+      {% unless cover %}
+        {% capture cover %}https://picsum.photos/seed/{{ card.slug }}/800/600{% endcapture %}
+      {% endunless %}
+      <img src="{{ cover | escape }}" alt=""
+           width="800" height="600"
+           loading="lazy"
+           decoding="async">
+      {% include new-post-tag.html date=card.date %}
+      {% include read-icon.html %}
+    </a>
+    <div class="box-info">
+      <time datetime="{{ card.date | date_to_xmlschema }}" class="date">{% include date.html date=card.date %}</time>
+      <a class="post-link" href="{{ card.url | relative_url }}">
+        <h2 class="post-title">{{ card.title | escape }}</h2>
+        {% if card.description %}<p class="description">{{ card.description | escape }}</p>{% endif %}
+      </a>
+      <div class="tags">
+        {% for tag in card.tags %}
+          {% if tag != "" %}
+            <a href="{{ site.baseurl }}/tags/#{{ tag | slugify }}">#{{ tag | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</article>
