@@ -3,7 +3,6 @@ date: 2026-01-09 00:00:00
 layout: post
 title: Bootstrap Kubernetes the hard way
 type: Guide
-math: true
   
 category: DevOps
 tags:

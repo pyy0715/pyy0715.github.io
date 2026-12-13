@@ -3,7 +3,6 @@ date: 2026-02-20 00:00:00
 layout: post
 title: "Bootstrapping RKE2 Cluster - 1"
 type: Guide
-math: true
 
 category: DevOps
 tags:

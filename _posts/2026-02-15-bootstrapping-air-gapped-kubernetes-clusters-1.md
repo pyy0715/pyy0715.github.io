@@ -3,7 +3,6 @@ date: 2026-02-15 00:00:00
 layout: post
 title: "Bootstrapping Air-gapped Kubernetes clusters — 1"
 type: Guide
-math: true
 
 category: DevOps
 tags:

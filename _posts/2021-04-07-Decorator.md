@@ -3,7 +3,6 @@ date: 2021-04-07 18:39:28
 layout: post
 title: 메소드와 데코레이터
 type: concept
-math: true
 category: Software Engineering
 tags:
   - Python

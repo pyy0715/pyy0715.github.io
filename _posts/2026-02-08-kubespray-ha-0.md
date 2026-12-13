@@ -3,7 +3,6 @@ date: 2026-02-08 00:00:00
 layout: post
 title: "Kubespray HA Cluster: From Deployment to Disaster Recovery - 0"
 type: Guide
-math: true
 category: DevOps
 tags:
   - DevOps

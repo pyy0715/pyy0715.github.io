@@ -3,7 +3,6 @@ date: 2021-02-09 18:39:28
 layout: post
 title: HuggingFace Tokenizer Tutorial
 type: tutorial
-math: true
 category: AI & ML
 tags:
   - NLP

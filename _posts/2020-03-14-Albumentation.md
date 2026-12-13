@@ -3,7 +3,6 @@ date: 2020-03-14 18:39:28
 layout: post
 title: Albumentation Library 소개
 type: tutorial
-math: true
 category: AI & ML
 tags:
   - Computer Vision
