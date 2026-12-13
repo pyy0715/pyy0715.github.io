@@ -40,8 +40,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
         
-      - name: Build with Jekyll
-        run: npm run build
+      - name: Build and check site
+        run: npm test
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -8,6 +8,9 @@ run = "npm run dev"
 [tasks.build]
 run = "npm run build"
 
+[tasks.test]
+run = "npm test"
+
 [tasks.install]
 run = "bundle install && npm ci"
 

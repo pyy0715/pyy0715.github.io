@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "bundle exec jekyll serve --livereload",
     "build": "JEKYLL_ENV=production bundle exec jekyll build",
+    "test": "npm run build && node scripts/check-site.mjs",
     "optimize": "node scripts/optimize-images.js",
     "optimize:dry": "node scripts/optimize-images.js --dry",
     "optimize:force": "node scripts/optimize-images.js --force"
